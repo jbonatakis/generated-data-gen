@@ -1,6 +1,6 @@
 use clap::Parser;
 use std::fs::File;
-use std::io::Write;
+use std::io::{BufWriter, Write};
 
 mod cli;
 mod generator;
@@ -36,37 +36,52 @@ fn run(args: cli::Args) -> Result<(), Box<dyn std::error::Error>> {
         generator::DataGenerator::new().with_schema(schema)
     };
 
-    // Generate records
-    let mut records = Vec::new();
-    for _ in 0..args.count {
-        records.push(generator.generate());
-    }
+    // Write output to file or stdout using buffered IO
+    let mut writer: Box<dyn Write> = if let Some(output_path) = &args.output {
+        Box::new(BufWriter::new(File::create(output_path)?))
+    } else {
+        Box::new(BufWriter::new(std::io::stdout().lock()))
+    };
 
     // Format output based on format option
-    let output = match args.format {
+    match args.format {
         cli::OutputFormat::Json => {
             if args.pretty {
-                serde_json::to_string_pretty(&records)?
+                let mut records = Vec::with_capacity(args.count as usize);
+                for _ in 0..args.count {
+                    records.push(generator.generate());
+                }
+                serde_json::to_writer_pretty(&mut writer, &records)?;
+                writer.write_all(b"\n")?;
             } else {
-                serde_json::to_string(&records)?
+                let mut buffer = Vec::with_capacity(4096);
+                writer.write_all(b"[")?;
+                for i in 0..args.count {
+                    if i > 0 {
+                        writer.write_all(b",")?;
+                    }
+                    buffer.clear();
+                    serde_json::to_writer(&mut buffer, &generator.generate())?;
+                    writer.write_all(&buffer)?;
+                }
+                writer.write_all(b"]\n")?;
             }
         }
         cli::OutputFormat::Jsonl => {
-            records
-                .iter()
-                .map(|record| serde_json::to_string(record))
-                .collect::<Result<Vec<_>, _>>()?
-                .join("\n")
+            let mut buffer = Vec::with_capacity(4096);
+            for _ in 0..args.count {
+                buffer.clear();
+                serde_json::to_writer(&mut buffer, &generator.generate())?;
+                writer.write_all(&buffer)?;
+                writer.write_all(b"\n")?;
+            }
+            if args.count == 0 {
+                writer.write_all(b"\n")?;
+            }
         }
     };
 
-    // Write output to file or stdout
-    if let Some(output_path) = &args.output {
-        let mut file = File::create(output_path)?;
-        writeln!(file, "{}", output)?;
-    } else {
-        println!("{}", output);
-    }
+    writer.flush()?;
 
     Ok(())
 }
