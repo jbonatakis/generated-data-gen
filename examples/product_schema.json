@@ -1,0 +1,86 @@
+{
+  "title": "Product Schema",
+  "description": "Schema for e-commerce product data",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique product identifier"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Product name"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Product description"
+    },
+    "price": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 999999.99,
+      "multipleOf": 0.01,
+      "description": "Product price in dollars"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["Electronics", "Clothing", "Food", "Books", "Home", "Sports"],
+      "description": "Product category"
+    },
+    "in_stock": {
+      "type": "boolean",
+      "description": "Whether product is in stock"
+    },
+    "stock_quantity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Number of items in stock"
+    },
+    "ratings": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "minItems": 0,
+      "maxItems": 100,
+      "description": "Customer ratings"
+    },
+    "specifications": {
+      "type": "object",
+      "properties": {
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Weight in pounds"
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "type": "number",
+              "minimum": 0
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": ["length", "width", "height"]
+        }
+      },
+      "description": "Product specifications"
+    }
+  },
+  "required": ["product_id", "name", "price", "category"]
+}

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "items": {
+    "cli-interface": {
+      "id": "cli-interface",
+      "title": "CLI Interface",
+      "description": "Implement command-line interface for the tool",
+      "acceptanceCriteria": [
+        "Accepts schema file path or stdin",
+        "Flag for number of records to generate (default: 10)",
+        "Output format options (JSON array, JSONL)",
+        "Pretty-print option",
+        "Seed option for reproducible generation",
+        "Help text and usage examples"
+      ],
+      "prompt": "Using clap, create a user-friendly CLI interface with arguments for schema input, number of records, output format, and other options. Include comprehensive help text.",
+      "parentId": null,
+      "childIds": [],
+      "deps": [
+        "setup"
+      ],
+      "status": "done",
+      "createdAt": "2026-01-28T00:00:00Z",
+      "updatedAt": "2026-01-28T23:12:02.420864Z",
+      "depRationale": {
+        "setup": "Need clap dependency configured before implementing CLI"
+      }
+    },
+    "data-generators": {
+      "id": "data-generators",
+      "title": "Data Type Generators",
+      "description": "Implement generators for various data types (names, dates, addresses, etc.)",
+      "acceptanceCriteria": [
+        "Name generator (first, last, full names)",
+        "Date/datetime generator with configurable ranges",
+        "Address generator (street, city, state, zip, country)",
+        "Email generator",
+        "Phone number generator",
+        "Numeric generators (integers, floats) with ranges",
+        "Boolean generator",
+        "UUID generator",
+        "Custom string generator with patterns"
+      ],
+      "prompt": "Create a module with generator functions for common data types. Use the fake/faker library for realistic data generation. Each generator should accept optional parameters for customization (e.g., date ranges, number ranges).",
+      "parentId": null,
+      "childIds": [],
+      "deps": [
+        "setup"
+      ],
+      "status": "done",
+      "createdAt": "2026-01-28T00:00:00Z",
+      "updatedAt": "2026-01-28T23:15:21.209063Z",
+      "depRationale": {
+        "setup": "Need project and dependencies set up before implementing generators"
+      }
+    },
+    "integration": {
+      "id": "integration",
+      "title": "Integration and Main Flow",
+      "description": "Wire all components together in main application flow",
+      "acceptanceCriteria": [
+        "CLI arguments parsed and validated",
+        "Schema loaded and parsed",
+        "Records generated according to specifications",
+        "Output written to stdout in correct format",
+        "Proper error handling and user feedback",
+        "Application runs end-to-end successfully"
+      ],
+      "prompt": "Integrate all components in main.rs: parse CLI arguments, load and validate schema, generate records, and output results. Add comprehensive error handling.",
+      "parentId": null,
+      "childIds": [],
+      "deps": [
+        "cli-interface",
+        "record-generator"
+      ],
+      "status": "done",
+      "createdAt": "2026-01-28T00:00:00Z",
+      "updatedAt": "2026-01-28T23:32:45.122958Z",
+      "depRationale": {
+        "cli-interface": "Need CLI interface ready for integration",
+        "record-generator": "Need record generation engine ready for integration"
+      }
+    },
+    "record-generator": {
+      "id": "record-generator",
+      "title": "Record Generation Engine",
+      "description": "Core engine to generate complete records based on schema",
+      "acceptanceCriteria": [
+        "Generates complete records matching the schema structure",
+        "Handles nested objects and arrays",
+        "Supports configurable number of records",
+        "Ensures data consistency within records",
+        "Properly formats output as JSON"
+      ],
+      "prompt": "Implement the main record generation engine that takes a parsed schema and generates N records. Each record should be a complete JSON object matching the schema structure with randomly generated data.",
+      "parentId": null,
+      "childIds": [],
+      "deps": [
+        "type-inference"
+      ],
+      "status": "done",
+      "createdAt": "2026-01-28T00:00:00Z",
+      "updatedAt": "2026-01-28T23:30:24.141957Z",
+      "depRationale": {
+        "type-inference": "Need type mapping logic before generating complete records"
+      }
+    },
+    "schema-parser": {
+      "id": "schema-parser",
+      "title": "JSON Schema Parser",
+      "description": "Implement functionality to parse and validate JSON schema input",
+      "acceptanceCriteria": [
+        "Can read JSON schema from file or stdin",
+        "Validates schema structure and field types",
+        "Extracts field names and types for data generation",
+        "Handles nested objects and arrays"
+      ],
+      "prompt": "Implement a JSON schema parser that can read a schema definition and extract the structure, including field names, types (string, number, date, etc.), and constraints. Support common JSON schema properties.",
+      "parentId": null,
+      "childIds": [],
+      "deps": [
+        "setup"
+      ],
+      "status": "done",
+      "createdAt": "2026-01-28T00:00:00Z",
+      "updatedAt": "2026-01-28T23:18:39.607887Z",
+      "depRationale": {
+        "setup": "Need project dependencies and structure in place before implementing parser"
+      }
+    },
+    "setup": {
+      "id": "setup",
+      "title": "Project Setup",
+      "description": "Initialize Rust project with necessary dependencies and basic structure",
+      "acceptanceCriteria": [
+        "Cargo.toml configured with required dependencies (serde, serde_json, clap, rand, fake)",
+        "Basic project structure with main.rs and necessary modules created",
+        "Project compiles successfully"
+      ],
+      "prompt": "Create a new Rust CLI project with dependencies for JSON schema parsing (serde, serde_json), CLI argument parsing (clap), and data generation (rand, fake/faker libraries). Set up the basic project structure.",
+      "parentId": null,
+      "childIds": [],
+      "deps": [],
+      "status": "done",
+      "createdAt": "2026-01-28T00:00:00Z",
+      "updatedAt": "2026-01-28T23:08:42.939889Z"
+    },
+    "testing": {
+      "id": "testing",
+      "title": "Testing and Examples",
+      "description": "Create tests and example schemas",
+      "acceptanceCriteria": [
+        "Unit tests for each generator function",
+        "Integration tests with sample schemas",
+        "Example schema files (user table, event log, etc.)",
+        "README with usage examples",
+        "All tests pass"
+      ],
+      "prompt": "Write comprehensive tests for the data generators and integration tests using example schemas. Create sample schema files demonstrating various use cases. Document usage in README.",
+      "parentId": null,
+      "childIds": [],
+      "deps": [
+        "integration"
+      ],
+      "status": "done",
+      "createdAt": "2026-01-28T00:00:00Z",
+      "updatedAt": "2026-01-28T23:40:46.714755Z",
+      "depRationale": {
+        "integration": "Need complete application before writing comprehensive tests"
+      }
+    },
+    "type-inference": {
+      "id": "type-inference",
+      "title": "Type Inference and Mapping",
+      "description": "Map JSON schema types to appropriate data generators",
+      "acceptanceCriteria": [
+        "Maps JSON schema types to generator functions",
+        "Recognizes semantic hints (field names like 'email', 'phone', 'address')",
+        "Supports custom format specifications in schema",
+        "Handles constraints (min/max, patterns, enums)"
+      ],
+      "prompt": "Implement logic to map JSON schema field definitions to appropriate generator functions. Use field names, types, and format hints to select the best generator (e.g., a string field named 'email' uses email generator).",
+      "parentId": null,
+      "childIds": [],
+      "deps": [
+        "schema-parser",
+        "data-generators"
+      ],
+      "status": "done",
+      "createdAt": "2026-01-28T00:00:00Z",
+      "updatedAt": "2026-01-28T23:24:14.872601Z",
+      "depRationale": {
+        "data-generators": "Need available generators to map to",
+        "schema-parser": "Need to parse schema before mapping types"
+      }
+    }
+  }
+}

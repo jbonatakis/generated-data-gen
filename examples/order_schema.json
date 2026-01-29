@@ -1,0 +1,137 @@
+{
+  "title": "Order Schema",
+  "description": "E-commerce order with line items and customer info",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique order identifier"
+    },
+    "order_number": {
+      "type": "string",
+      "pattern": "ORD-#########",
+      "description": "Human-readable order number"
+    },
+    "customer": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string"
+        }
+      },
+      "required": ["customer_id", "name", "email"],
+      "description": "Customer information"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "product_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "unit_price": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 99999.99,
+            "multipleOf": 0.01
+          },
+          "subtotal": {
+            "type": "number",
+            "minimum": 0.01,
+            "multipleOf": 0.01
+          }
+        },
+        "required": ["product_id", "product_name", "quantity", "unit_price", "subtotal"]
+      },
+      "minItems": 1,
+      "maxItems": 20,
+      "description": "Order line items"
+    },
+    "subtotal": {
+      "type": "number",
+      "minimum": 0.01,
+      "multipleOf": 0.01,
+      "description": "Order subtotal before tax"
+    },
+    "tax": {
+      "type": "number",
+      "minimum": 0,
+      "multipleOf": 0.01,
+      "description": "Tax amount"
+    },
+    "shipping": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 500,
+      "multipleOf": 0.01,
+      "description": "Shipping cost"
+    },
+    "total": {
+      "type": "number",
+      "minimum": 0.01,
+      "multipleOf": 0.01,
+      "description": "Total order amount"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "processing", "shipped", "delivered", "cancelled"],
+      "description": "Order status"
+    },
+    "shipping_address": {
+      "type": "object",
+      "properties": {
+        "street": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "zip_code": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        }
+      },
+      "required": ["street", "city", "state", "zip_code", "country"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Order creation timestamp"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    }
+  },
+  "required": ["order_id", "order_number", "customer", "items", "subtotal", "tax", "total", "status", "created_at"]
+}

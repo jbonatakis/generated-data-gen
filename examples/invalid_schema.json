@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 100,
+      "maxLength": 10
+    }
+  },
+  "required": ["name"]
+}

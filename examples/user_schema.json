@@ -1,0 +1,76 @@
+{
+  "title": "User Schema",
+  "description": "Schema for generating user data",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Unique user identifier"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "User's full name"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "User's email address"
+    },
+    "age": {
+      "type": "integer",
+      "minimum": 18,
+      "maximum": 120,
+      "description": "User's age"
+    },
+    "balance": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000,
+      "description": "Account balance"
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Whether the user account is active"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "description": "User tags"
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street address"
+        },
+        "city": {
+          "type": "string",
+          "description": "City name"
+        },
+        "state": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "Two-letter state code"
+        },
+        "zip_code": {
+          "type": "string",
+          "pattern": "^\\d{5}$",
+          "description": "Five-digit ZIP code"
+        }
+      },
+      "required": ["street", "city", "state", "zip_code"],
+      "description": "User's address"
+    }
+  },
+  "required": ["id", "name", "email"]
+}

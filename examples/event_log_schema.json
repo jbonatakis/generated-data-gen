@@ -1,0 +1,78 @@
+{
+  "title": "Event Log Schema",
+  "description": "Schema for system event logging",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique event identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Event occurrence time"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": ["login", "logout", "create", "update", "delete", "error", "warning", "info"],
+      "description": "Type of event"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"],
+      "description": "Event severity level"
+    },
+    "user_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999999,
+      "description": "User who triggered the event"
+    },
+    "ip_address": {
+      "type": "string",
+      "format": "ipv4",
+      "description": "Source IP address"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500,
+      "description": "Event message"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "user_agent": {
+          "type": "string",
+          "description": "Browser user agent"
+        },
+        "session_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Session identifier"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000,
+          "description": "Operation duration in milliseconds"
+        }
+      },
+      "description": "Additional event metadata"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 20
+      },
+      "minItems": 0,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "description": "Event tags for filtering"
+    }
+  },
+  "required": ["event_id", "timestamp", "event_type", "severity", "user_id"]
+}

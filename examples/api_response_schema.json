@@ -1,0 +1,100 @@
+{
+  "title": "API Response Schema",
+  "description": "Schema for REST API responses with pagination",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["success", "error", "partial"],
+      "description": "Response status"
+    },
+    "code": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599,
+      "description": "HTTP status code"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Response message"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "is_active": {
+                "type": "boolean"
+              }
+            },
+            "required": ["id", "name"]
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": ["items", "total", "page", "page_size"],
+      "description": "Response data payload"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "error_code": {
+            "type": "string",
+            "pattern": "^[A-Z_]+$"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": ["error_code", "message"]
+      },
+      "maxItems": 10,
+      "description": "Error details if any"
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique request identifier for tracing"
+    }
+  },
+  "required": ["status", "code", "request_id"]
+}
